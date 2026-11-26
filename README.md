@@ -1,8 +1,8 @@
 # Diabetes Risk Classification
 
-Can a handful of self-reported health indicators flag people likely to have diabetes or prediabetes? This project compares four classifiers in R on 70,692 responses to the CDC's 2015 Behavioral Risk Factor Surveillance System (BRFSS) survey.
+This project compares four classifiers in R on 70,692 responses to the CDC's 2015 Behavioral Risk Factor Surveillance System (BRFSS) survey to investigate which health indicators can predict if a person is likely to have diabetes.
 
-> Coursework project for an introductory data science module at the National University of Singapore. Full write-up: [`report.pdf`](report.pdf) (revised after submission; see [Revisions](#revisions-since-submission)).
+> Full write-up: [`report.pdf`](report.pdf) (see [Revisions](#revisions)).
 
 ---
 
@@ -15,7 +15,7 @@ Can a handful of self-reported health indicators flag people likely to have diab
 
 ## Approach
 
-1. **Feature screening:** boxplots for numeric and ordinal variables, and odds ratios for binary variables. Seven features with the strongest association were kept: `GenHlth`, `HighBP`, `Age`, `PhysHlth`, `CholCheck`, `HeartDiseaseorAttack` and `DiffWalk`.
+1. **Feature analysis:** boxplots for numeric and ordinal variables, and odds ratios for binary variables. Seven features with the strongest association were kept: `GenHlth`, `HighBP`, `Age`, `PhysHlth`, `CholCheck`, `HeartDiseaseorAttack` and `DiffWalk`.
 2. **Train/test split:** 5:1, stratified so both sets stay 50/50.
 3. **Models:** k-nearest neighbours (k = 12, standardised inputs), decision tree (depth 5), naive Bayes and logistic regression (threshold 0.5).
 4. **Evaluation:** true positive rate (TPR, prioritised so cases aren't missed), precision and ROC AUC. The two strongest models were then compared with stratified 6-fold cross-validation.
@@ -47,13 +47,12 @@ Held-out test set (11,782 respondents):
 ## Limitations
 
 - **k was tuned on the test set**, and the test inputs were standardised with their own mean and standard deviation rather than the training set's. Both make kNN's test performance optimistic.
-- **Features were screened one at a time on the full dataset** before splitting. Univariate screening can drop variables that matter jointly (BMI was excluded), and screening before the split leaks a little information into the test set.
+- **Feature analysis looked at one variable at a time on the full dataset** before splitting. Analysing variables individually can drop ones that matter jointly (BMI was excluded), and doing the feature analysis before the split leaks a little information into the test set.
 - **The 50/50 balanced sample isn't the real population** (diabetes prevalence is far lower), so precision would be substantially lower in practice.
-- **The data is self-reported survey responses**, not clinical measurements.
 
-## Revisions since submission
+## Revisions
 
-Two bugs in the original code were fixed after the project was submitted, and `report.pdf` has been revised to match. Pages 1–4 are as submitted. On pages 5–6, Figures 6–8 and the text discussing them were updated with results from rerunning the corrected script (`set.seed(1101)`), so they differ from the submitted version.
+Two bugs in the original code were fixed, and `report.pdf` has been revised to match. Figures 6–8 and the text discussing them were updated with results from rerunning the corrected script (`set.seed(1101)`).
 
 The bugs:
 
